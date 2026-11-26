@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Operations using DOM</title>
+</head>
+
+<body>
+
+    <h2 id="heading">Welcome to JavaScript DOM</h2>
+
+    <h3>CSS Operations Menu</h3>
+
+    <button onclick="changeColor()">1. Change Color</button>
+    <br><br>
+
+    <button onclick="increaseSize()">2. Increase Font Size</button>
+    <br><br>
+
+    <button onclick="hideElement()">3. Hide Element</button>
+    <br><br>
+
+    <button onclick="exitProgram()">4. Exit</button>
+
+    <p id="result"></p>
+
+    <script>
+
+        // 1. Change Color
+        function changeColor()
+         {
+            document.getElementById("heading").style.color = "red";
+        }
+
+        // 2. Increase Font Size
+        function increaseSize()
+         {
+            document.getElementById("heading").style.fontSize = "40px";
+        }
+
+        // 3. Hide Element
+        function hideElement() {
+            document.getElementById("heading").style.display = "none";
+        }
+
+        // 4. Exit
+        function exitProgram() 
+        {
+            document.getElementById("result").innerText = "Program Exited!";
+        }
+
+    </script>
+
+</body>
+</html>

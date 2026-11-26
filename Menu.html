@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Drive program</title>
+</head>
+<body>
+    <h2 id="heainbgb">Welcome to Javascript DOM </h2>
+    <h3> Menu Drive Program</h3>
+    <button onclick="readText()"1>. Read
+    Text</button>
+    <br><br>
+    <input type= "number" id="num1"
+    placeholder="Enter First number">
+        <input type= "number" id="num2"
+        placeholder="Enter Second number">
+      <buttton onclick="addNumbers()">2.addNumbers</buttton>
+      <br><br>
+        <button onclick="changeCss()">3.changeCss</button>
+        <button onclick="exitProgram()">4.Exit</button>
+        <p id="result"></p>
+        <script>
+              // 1. Read Text from DOM
+        function readText()
+         {
+            let text = document.getElementById("heading").innerText;
+
+            document.getElementById("result").innerText = text;
+        }
+
+        // 2. Add Two Numbers from DOM
+        function addNumbers() 
+        {
+            let a = Number(document.getElementById("num1").value);
+            let b = Number(document.getElementById("num2").value);
+
+            document.getElementById("result").innerText = "Addition: " + (a + b);
+        }
+
+        // 3. Change CSS using DOM
+        function changeCSS()
+         {
+            document.getElementById("heading").style.color = "red";
+            document.getElementById("heading").style.backgroundColor = "yellow";
+        }
+
+        // 4. Exit
+        function exitProgram() 
+        {
+            document.getElementById("result").innerText = "Program Exited!";
+        }
+
+        </script>
+
+</body>
+</html>
