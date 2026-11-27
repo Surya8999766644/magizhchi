@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task List Application</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightgray;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background-color: white;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 10px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        ul {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        li {
+            background-color: lightgreen;
+            padding: 10px;
+            margin: 8px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>My Task List</h2>
+
+        <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter your task"
+        >
+
+        <button id="addBtn">Add Task</button>
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <script>
+
+        // Get HTML elements
+        let input = document.getElementById("taskInput");
+
+        let button = document.getElementById("addBtn");
+
+        let list = document.getElementById("taskList");
+
+
+        // Add Task Function
+        function addTask() {
+
+            // Get input value
+            let task = input.value.trim();
+
+            // Check empty input
+            if (task === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            // Create new list item
+            let li = document.createElement("li");
+
+            // Add task text
+            li.textContent = task;
+
+            // Add item to list
+            list.appendChild(li);
+
+            // Clear input field
+            input.value = "";
+
+        }
+
+
+        // Button Click Event
+        button.addEventListener("click", addTask);
+
+
+        // Enter Key Event
+        input.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                addTask();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
