@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>card</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #dbeafea8, #eff6ff, #bfdbfe);
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .card {
+            width: 280px;
+            padding: 20px;
+            background: linear-gradient(145deg, #ffffff, #f0f9ff);
+            border: 2px solid #4a0864;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.15);
+        }
+
+        .card img {
+            width: 180px;
+            height: 150px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        h2 {
+            margin: 10px;
+            color: #1e3a8a;
+        }
+
+        .price {
+            color: #b1336e;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 22px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #722321, #6e1d94);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #690e29, #941d5f);
+            transform: scale(1.08);
+        }
+
+        #quantity {
+            font-size: 24px;
+            font-weight: bold;
+            color: #19c019;
+            margin: 15px;
+        }
+
+        .result {
+            background: linear-gradient(135deg, #8c1aa3, #bfdbfe);
+            color: #1e40af;
+            padding: 12px;
+            border: 1px solid #93c5fd;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .result h3 {
+            color: #1e40af;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <img src="https://i.pinimg.com/736x/43/4b/3d/434b3db4f96c133c7094f61755f416c5.jpg" alt="MEMORYCARD">
+
+        <h2>MEMORYCARD</h2>
+
+        <p class="price">₹350</p>
+
+        <button id="minus">−</button>
+
+        <span id="quantity">0</span>
+
+        <button id="plus">+</button>
+
+        <div class="result">
+
+            <h3>
+                Selected Quantity:
+                <span id="selected">0</span>
+            </h3>
+
+            <h3>
+                Total Price: ₹<span id="total">0</span>
+            </h3>
+
+        </div>
+
+    </div>
+
+
+
+
+    
+
+
+    <script>
+
+        let count = 0;
+        let amount = 350;
+
+        let plus = document.getElementById("plus");
+        let minus = document.getElementById("minus");
+        let qty = document.getElementById("quantity");
+        let selected = document.getElementById("selected");
+        let total = document.getElementById("total");
+
+
+        plus.addEventListener("click", function () {
+            count++;
+            updatestatus();
+        });
+
+        minus.addEventListener("click", function () {
+            if (count > 0) {
+                count--;
+                updatestatus();
+            }
+        });
+
+        function updatestatus() {
+            qty.innerText = count;
+            selected.innerText = count;
+            total.innerText = count * amount;
+        }
+
+    </script>
+
+</body>
+
+</html>

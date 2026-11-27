@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GT Studio | Creativity Meets Technology</title>
+<section id="home">
+<!-- HOME SECTION WITH VIDEO -->
+
+<section class="home" id="home">
+
+    <video autoplay muted loop playsinline>
+        <source src="Media.mp4.mp4" type="video/mp4">
+    </video>
+
+
+</section>
+   
+
+    <div class="hero-content">
+        <!-- home content -->
+    </div>
+
+</section>
+
+<style>
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+/* NAVBAR */
+
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.75);
+}
+
+.navbar {
+    padding: 22px 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    color: #d4af37;
+    letter-spacing: 3px;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: greenyellow;
+}
+
+
+/* HOME SECTION */
+
+.home {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* VIDEO SOURCE */
+
+.home video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+/* VIDEO OVERLAY */
+
+.home::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 1;
+}
+
+/* HOME CONTENT */
+/* HEADING ZOOM ANIMATION */
+
+.home-content h1 {
+    animation: zoomIn 4s ease;  
+}
+
+@keyframes zoom {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* TEXT FADE ANIMATION */
+
+.home-content h4,
+.home-content p,
+.home-content .btn {
+    animation: fadeUp 1s ease both;
+}
+
+.home-content h4 {
+    animation-delay: 0.2s;
+}
+
+.home-content p {
+    animation-delay: 0.4s;
+}
+
+.home-content .btn {
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* BUTTON HOVER */
+
+.home-content .btn {
+    transition: 0.3s ease;
+}
+
+.home-content .btn:hover {
+    transform: translateY(-3px);
+    background: white;
+}
+
+
+/* GALLERY IMAGE ZOOM */
+
+.gallery-card img {
+    transition: transform 0.4s ease;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.05);
+}
+
+.home-content {
+    position: relative;
+    z-index: 2;
+}
+
+.home-content h4 {
+    color: #d4af37;
+    letter-spacing: 6px;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.home-content h1 {
+    font-size: 65px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.home-content p {
+    font-size: 18px;
+    color: #ddd;
+    margin-bottom: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 35px;
+    background: #d4af37;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: gold;
+}
+
+/* COMMON SECTION */
+
+.container {
+    width: 1100px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.section-title span {
+    color: #d4af37;
+}
+
+.section-title p {
+    color: #aaa;
+    font-size: 16px;
+}
+
+/* ABOUT */
+
+.about {
+    padding: 100px 0;
+    background: #191919;
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+}
+
+.about-image {
+    width: 50%;
+}
+
+.about-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.about-text {
+    width: 50%;
+}
+
+.about-text h3 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.about-text h3 span {
+    color: #d4af37;
+}
+
+.about-text p {
+    color: #bbb;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.about-text a {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* GALLERY */
+
+.gallery {
+    padding: 100px 0;
+    background: #111;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.gallery-card {
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-card h3 {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 25px;
+    background: linear-gradient(transparent, black);
+    color: white;
+}
+
+/* SERVICES */
+
+.services {
+    padding: 100px 0;
+    background: #191919;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: #252525;
+    padding: 40px 30px;
+    border-bottom: 3px solid #d4af37;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+}
+
+.service-card h3 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.service-card p {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.service-number {
+    font-size: 35px;
+    color: #d4af37;
+    margin-bottom: 25px;
+}
+
+/* CONTACT */
+
+.contact {
+    padding: 100px 0;
+    background: #111;
+}
+
+.contact-content {
+    display: flex;
+    gap: 60px;
+}
+
+.contact-info {
+    width: 40%;
+}
+
+.contact-info h3 {
+    color: #d4af37;
+    margin-bottom: 12px;
+}
+
+.contact-info p {
+    color: #bbb;
+    margin-bottom: 30px;
+}
+
+.contact-form {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 16px;
+    background: #252525;
+    border: 1px solid #444;
+    border-radius: 5px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #d4af37;
+}
+
+.contact-form textarea {
+    height: 140px;
+    resize: vertical;
+}
+
+.contact-form button {
+    padding: 16px;
+    background: #d4af37;
+    color: black;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background: white;
+}
+
+/* FOOTER */
+
+footer {
+    background: #080808;
+    padding: 45px;
+    text-align: center;
+}
+
+.footer-logo {
+    color: #d4af37;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #999;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.footer-links a:hover {
+    color: #d4af37;
+}
+
+.copyright {
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+<nav class="navbar">
+
+    <h2 class="logo">GT STUDIO</h2>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+
+</header>
+
+
+<!-- HOME SECTION WITH VIDEO -->
+
+<section class="home" id="home">
+
+    <video autoplay muted loop playsinline preload="auto">
+
+        <source src="./videos/gt-studio-intro.mp4" type="video/mp4">
+
+        Your browser does not support HTML video.
+
+    </video>
+
+    <div class="home-content">
+
+        <h4>WELCOME TO</h4>
+
+        <h1>GT STUDIO</h1>
+
+        <p>CREATIVITY MEETS TECHNOLOGY</p>
+
+        <a href="#gallery" class="btn">EXPLORE GALLERY</a>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>ABOUT <span>US</span></h2>
+            <p>Discover our creative journey</p>
+        </div>
+
+       
+
+            <div class="about-text">
+
+                <h3>Welcome To <span>GT Studio</span></h3>
+
+                <p>
+                    
+
+Welcome to GT Studio, where creativity meets technology. We are passionate about capturing beautiful moments, creating stunning visuals, and transforming innovative ideas into reality.
+
+At GT Studio, we believe that creativity has the power to inspire people and tell meaningful stories. Every photograph captures an emotion, every video creates a memory, and every design communicates a unique idea.
+
+We specialize in photography, videography, video editing, graphic designing, and web development. Our focus is on delivering creative, high-quality, and visually attractive digital experiences.
+
+With a combination of creativity, modern technology, and attention to detail, we aim to bring every idea to life. Whether it is a special celebration, a professional project, or a digital experience, we make every creation unique and memorable.
+
+GT Studio is more than just a creative space. It is a place where imagination, passion, and technology come together to create something extraordinary.
+ <div class="about-content">
+
+            <div class="about-video">
+                <video autoplay muted loop playsinline>
+        <source src="about.8s.mp4" type="video/mp4">
+    </video>
+
+            
+
+            </div>
+                </p>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GALLERY SECTION -->
+
+<section class="gallery" id="gallery">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>OUR <span>GALLERY</span></h2>
+            <p>Explore our latest creative collections</p>
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-card">
+                <img src="cute.png.jpg" alt="Photography">
+                <h3>Photography</h3>
+            </div>
+
+            <div class="gallery-card">
+                <img src="mmm.png.jpg" alt="Videography">
+                
+            </div>
+
+            <div class="gallery-card">
+                <img src="travel.png.jpg" alt="Nature">
+                
+            </div>
+
+            <div class="gallery-card">
+                <img src="prewedding.png.jpg" alt="BirthDay">
+                
+            </div>
+
+            <div class="gallery-card">
+                <img src="video.png.jpg"alt="Travel">
+                
+            </div>
+
+            <div class="gallery-card">
+                <img src="chotta.png.jpg" alt="WEDDING">
+                
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES SECTION -->
+
+<section class="services" id="services">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>OUR <span>SERVICES</span></h2>
+            <p>What we do for our customers</p>
+        </div>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <div class="service-number">01</div>
+                <h3>Photography</h3>
+                <p>
+                    Capture beautiful moments with creative
+                    photography and professional quality.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-number">02</div>
+                <h3>Video Editing</h3>
+                <p>
+                    Transform raw footage into amazing videos
+                    using creative editing techniques.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-number">03</div>
+                <h3>Web Design</h3>
+                <p>
+                    Create modern and beautiful websites
+                    with attractive visual experiences.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+
+<section class="contact" id="contact">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>CONTACT <span>US</span></h2>
+            <p>Let's create something amazing together</p>
+        </div>
+
+        <div class="contact-content">
+
+            <div class="contact-info">
+
+                <h3>PHONE NUMBER</h3>
+                <p>07010745608</p>
+
+                <h3>EMAIL ADDRESS</h3>
+                <p>gtstudio@67.com</p>
+
+            </div>
+
+            <form class="contact-form">
+
+                <input type="text" placeholder="Your Name" required>
+
+                <input type="email" placeholder="Your Email" required>
+
+                <input type="tel" placeholder="Phone Number" required>
+
+                <textarea placeholder="Your Message"></textarea>
+
+                <button type="submit">SEND MESSAGE</button>
+
+            </form>
+
+        </div>
+        
+
+    
+
+                <h3>LOCATION</h3>
+                <p> Valluvan Street, Mathamanaickenpatti
+                     road, Sulakkarai, Kooraikundu, Virudhunagar,
+                      Tamil Nadu 626003 Tamil Nadu, India</p>
+
+                <h3>WORKING HOURS</h3>
+                <p>Monday - Saturday : 9 AM - 9 PM</p>
+    </div>
+</section>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2 class="footer-logo">GT STUDIO</h2>
+
+    <p>Creativity Meets Technology</p>
+
+    <div class="footer-links">
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+
+    </div>
+
+    <p class="copyright">
+        © 2026 GT Studio. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
