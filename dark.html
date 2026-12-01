@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Light and Dark Mode</title>
+
+    <style>
+        body {
+            background-color: white;
+            color: black;
+            text-align: center;
+            font-family: Arial;
+            transition: 0.5s;
+        }
+
+        .dark {
+            background-color: black;
+            color: white;
+        }
+
+        button {
+            padding: 12px 25px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Welcome to My Website</h1>
+
+    <p>This is Light and Dark Mode
+         in a website.</p>
+
+    <button id="modeBtn">Dark Mode</button>
+
+    <script>
+        let button = document.getElementById("modeBtn");
+
+        button.addEventListener("click", function() {
+
+            document.body.classList.toggle("dark");
+
+            if (document.body.classList.contains("dark")) {
+                button.innerText = "Light Mode";
+            }
+            else {
+                button.innerText = "Dark Mode";
+            }
+
+        });
+    </script>
+
+</body>
+</html>
