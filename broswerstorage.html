@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Browser Storage Practice</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f4ff;
+            color: black;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: rgb(105, 20, 20);
+            padding: 25px;
+            margin: 20px auto;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: rgb(129, 28, 116);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Dark Theme */
+        .dark {
+            background-color: #421b80;
+            color: white;
+        }
+
+        .dark .container {
+            background-color: #333;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Browser Storage</h1>
+
+    <!-- 1. LocalStorage -->
+    <div class="container">
+
+        <h2>1. LocalStorage</h2>
+
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <button onclick="saveName()">Save Name</button>
+
+        <h3 id="displayName"></h3>
+
+    </div>
+
+
+    <!-- 2. SessionStorage -->
+    <div class="container">
+
+        <h2>2. SessionStorage</h2>
+
+        <h3>Counter: <span id="count">0</span></h3>
+
+        <button onclick="increaseCount()">Click Me</button>
+
+    </div>
+
+
+    <!-- 3. Cookies -->
+    <div class="container">
+
+        <h2>3. Cookies</h2>
+
+        <button onclick="changeTheme('dark')">
+            Dark Mode
+        </button>
+
+        <button onclick="changeTheme('light')">
+            Light Mode
+        </button>
+
+    </div>
+
+
+    <script>
+
+        // 1. LOCAL STORAGE
+
+        function saveName() {
+
+            let name = document.getElementById("name").value;
+
+            localStorage.setItem("username", name);
+
+            displayName();
+
+        }
+
+        function displayName() {
+
+            let savedName = localStorage.getItem("username");
+
+            if (savedName) {
+                document.getElementById("displayName").innerText =
+                    "Welcome " + savedName;
+            }
+
+        }
+
+        // Automatically display after reload
+        displayName();
+
+
+        // 2. SESSION STORAGE
+
+        let count = sessionStorage.getItem("counter") || 0;
+
+        document.getElementById("count").innerText = count;
+
+        function increaseCount() {
+
+            count++;
+
+            sessionStorage.setItem("counter", count);
+
+            document.getElementById("count").innerText = count;
+
+        }
+
+
+        // 3. COOKIES
+
+        function changeTheme(theme) {
+
+            document.cookie = "theme=" + theme + "; max-age=86400; path=/";
+
+            applyTheme();
+
+        }
+
+        function applyTheme() {
+
+            let cookies = document.cookie.split("; ");
+
+            let themeCookie = cookies.find(row =>
+                row.startsWith("theme=")
+            );
+
+            let theme = themeCookie
+                ? themeCookie.split("=")[1]
+                : "light";
+
+            document.body.className = theme === "dark" ? "dark" : "";
+
+        }
+
+        // Apply saved theme after reload
+        applyTheme();
+
+    </script>
+
+</body>
+</html>
