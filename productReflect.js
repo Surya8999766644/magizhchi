@@ -1,11 +1,11 @@
-// Product Object
+// Product Object//
 let product = {
     name: "Laptop",
     price: 50000,
     quantity: 5
 };
 
-// Read Operation
+// Read Operation//
 function readProperty(obj, property) {
     let value = Reflect.get(obj, property);
 
@@ -14,14 +14,14 @@ function readProperty(obj, property) {
     return value;
 }
 
-// Write Operation
+// Write Operation//
 function writeProperty(obj, property, value) {
     console.log(`WRITE: ${property} = ${value}`);
 
     Reflect.set(obj, property, value);
 }
 
-// Reading Properties
+// Reading Properties//
 readProperty(product, "name");
 readProperty(product, "price");
 
