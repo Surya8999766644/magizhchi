@@ -1,13 +1,8 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body {
-    background: #f1f5f9;
+    margin: 0;
     font-family: Arial, sans-serif;
+    background: #eef2ff;
 }
 
 .container {
@@ -16,11 +11,11 @@ body {
 
 .container h1 {
     text-align: center;
-    color: #1e293b;
+    color: #312e81;
     margin-bottom: 35px;
 }
 
-.product-container {
+.student-container {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
