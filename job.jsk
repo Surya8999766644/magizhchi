@@ -1,0 +1,202 @@
+
+import React, { useState } from "react";
+import "./job.css";
+
+function Job() {
+
+    const [job, setJob] = useState({
+        name: "",
+        email: "",
+        mobile: "",
+        qualification: "",
+        skills: "",
+        experience: ""
+    });
+
+    const [errors, setErrors] = useState({});
+    const [submittedData, setSubmittedData] = useState(null);
+
+    // Controlled Components
+    function handleChange(e) {
+        const { name, value } = e.target;
+
+        setJob({
+            ...job,
+            [name]: value
+        });
+    }
+
+    // Form Validation
+    function validateForm() {
+
+        let newErrors = {};
+
+        if (!job.name.trim()) {
+            newErrors.name = "Name is required";
+        }
+
+        if (!job.email.trim()) {
+            newErrors.email = "Email is required";
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(job.email)) {
+            newErrors.email = "Enter valid email";
+        }
+
+        if (!job.mobile.trim()) {
+            newErrors.mobile = "Mobile number is required";
+        } else if (!/^[6-9]\d{9}$/.test(job.mobile)) {
+            newErrors.mobile = "Enter valid 10 digit mobile number";
+        }
+
+        if (!job.qualification) {
+            newErrors.qualification = "Select qualification";
+        }
+
+        if (!job.skills.trim()) {
+            newErrors.skills = "Skills are required";
+        }
+
+        if (!job.experience) {
+            newErrors.experience = "Select experience";
+        }
+
+        setErrors(newErrors);
+
+        return Object.keys(newErrors).length === 0;
+    }
+
+    // Submit Form
+    function handleSubmit(e) {
+
+        e.preventDefault();
+
+        if (validateForm()) {
+
+            setSubmittedData({ ...job });
+
+            setJob({
+                name: "",
+                email: "",
+                mobile: "",
+                qualification: "",
+                skills: "",
+                experience: ""
+            });
+
+            setErrors({});
+        }
+    }
+
+    return (
+        <div className="job-container">
+
+            <h1>Job Application Form</h1>
+
+            <form onSubmit={handleSubmit}>
+
+                <label>Name</label>
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your name"
+                    value={job.name}
+                    onChange={handleChange}
+                />
+                <p className="error">{errors.name}</p>
+
+                <label>Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    value={job.email}
+                    onChange={handleChange}
+                />
+                <p className="error">{errors.email}</p>
+
+                <label>Mobile Number</label>
+                <input
+                    type="tel"
+                    name="mobile"
+                    placeholder="Enter 10 digit mobile number"
+                    value={job.mobile}
+                    onChange={handleChange}
+                />
+                <p className="error">{errors.mobile}</p>
+
+                <label>Qualification</label>
+                <select
+                    name="qualification"
+                    value={job.qualification}
+                    onChange={handleChange}
+                >
+                    <option value="">Select Qualification</option>
+                    <option value="10th">10th</option>
+                    <option value="12th">12th</option>
+                    <option value="Diploma">Diploma</option>
+                    <option value="BSc">BSc</option>
+                    <option value="BCA">BCA</option>
+                    <option value="BE">BE</option>
+                    <option value="MCA">MCA</option>
+                    <option value="Other">Other</option>
+                </select>
+                <p className="error">{errors.qualification}</p>
+
+                <label>Skills</label>
+                <input
+                    type="text"
+                    name="skills"
+                    placeholder="Ex: Java, React, HTML, CSS"
+                    value={job.skills}
+                    onChange={handleChange}
+                />
+                <p className="error">{errors.skills}</p>
+
+                <label>Experience</label>
+                <select
+                    name="experience"
+                    value={job.experience}
+                    onChange={handleChange}
+                >
+                    <option value="">Select Experience</option>
+                    <option value="Fresher">Fresher</option>
+                    <option value="1 Year">1 Year</option>
+                    <option value="2 Years">2 Years</option>
+                    <option value="3 Years">3 Years</option>
+                    <option value="4+ Years">4+ Years</option>
+                </select>
+                <p className="error">{errors.experience}</p>
+
+                <button type="submit">
+                    Submit Application
+                </button>
+
+            </form>
+
+            {/* Submitted Details */}
+
+            {submittedData && (
+
+                <div className="job-success">
+
+                    <div className="success-icon">✓</div>
+
+                    <h2>Application Submitted Successfully!</h2>
+
+                    <h3>Applicant Details</h3>
+
+                    <p><b>Name:</b> {submittedData.name}</p>
+                    <p><b>Email:</b> {submittedData.email}</p>
+                    <p><b>Mobile:</b> {submittedData.mobile}</p>
+                    <p><b>Qualification:</b> {submittedData.qualification}</p>
+                    <p><b>Skills:</b> {submittedData.skills}</p>
+                    <p><b>Experience:</b> {submittedData.experience}</p>
+
+                </div>
+
+            )}
+
+        </div>
+    );
+}
+
+export default Job;
