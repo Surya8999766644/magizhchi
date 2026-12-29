@@ -1,0 +1,189 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #050505, #171717, #000000);
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+}
+
+/* Main Container */
+.admission-container {
+    width: 450px;
+    margin: 40px auto;
+    padding: 30px;
+    background: linear-gradient(145deg, #202020, #0b0b0b);
+    border: 1px solid #c9a227;
+    border-radius: 18px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.15),
+                inset 0 0 15px rgba(255, 215, 0, 0.05);
+    animation: fadeIn 1s ease;
+    transition: 0.4s;
+}
+
+.admission-container:hover {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+    transform: translateY(-5px);
+}
+
+/* Heading */
+.admission-container h1 {
+    text-align: center;
+    color: #ffd700;
+    font-size: 27px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Labels */
+.admission-container label {
+    display: block;
+    color: #e6c65c;
+    margin: 14px 0 7px;
+    font-weight: bold;
+}
+
+/* Input Fields */
+.admission-container input,
+.admission-container select,
+.admission-container textarea {
+    width: 100%;
+    padding: 12px;
+    background: #111;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+/* Input Hover */
+.admission-container input:hover,
+.admission-container select:hover,
+.admission-container textarea:hover {
+    border-color: gold;
+}
+
+/* Input Focus Glow */
+.admission-container input:focus,
+.admission-container select:focus,
+.admission-container textarea:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+    background: #1b1b1b;
+}
+
+/* Placeholder */
+.admission-container input::placeholder,
+.admission-container textarea::placeholder {
+    color: #999;
+}
+
+/* Textarea */
+.admission-container textarea {
+    height: 85px;
+    resize: none;
+}
+
+/* Submit Button */
+.admission-container button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+    background: linear-gradient(45deg, #b8860b, #ffd700, #b8860b);
+    background-size: 200% auto;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s ease;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.25);
+}
+
+/* Button Hover */
+.admission-container button:hover {
+    background-position: right center;
+    transform: scale(1.04);
+    box-shadow: 0 0 22px rgba(255, 215, 0, 0.7);
+}
+
+/* Button Click */
+.admission-container button:active {
+    transform: scale(0.96);
+}
+
+/* Student Details */
+.student-details {
+    margin-top: 25px;
+    padding: 20px;
+    background: linear-gradient(145deg, #222, #101010);
+    border: 1px solid gold;
+    border-radius: 12px;
+    animation: slideUp 0.6s ease;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.15);
+}
+
+.student-details h2 {
+    color: gold;
+    text-align: center;
+    margin-bottom: 18px;
+    text-shadow: 0 0 8px gold;
+}
+
+.student-details p {
+    color: white;
+    margin: 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #333;
+    transition: 0.3s;
+}
+
+.student-details p:hover {
+    color: gold;
+    padding-left: 8px;
+}
+
+/* Fade Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Details Animation */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .admission-container {
+        width: 92%;
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    .admission-container h1 {
+        font-size: 22px;
+    }
+}
