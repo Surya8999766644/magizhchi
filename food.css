@@ -1,0 +1,75 @@
+.food-card {
+    background: #ffffff;
+    color: #282c3f;
+    border: 1px solid #eeeeee;
+    border-radius: 15px;
+    padding: 18px;
+    text-align: center;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.food-card:hover {
+    transform: translateY(-8px);
+    border-color: #fc8019;
+    box-shadow: 0 8px 25px rgba(252, 128, 25, 0.2);
+}
+
+.food-card img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    margin: 0 auto 12px;
+}
+
+.food-card h2 {
+    color: #282c3f;
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.food-card h3 {
+    color: #282c3f;
+    margin: 10px 0;
+}
+
+.food-card h4 {
+    color: #fc8019;
+    margin: 10px 0;
+}
+
+.food-card button {
+    background: #fc8019;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 7px;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.food-card button:hover {
+    background: #e66f10;
+    color: white;
+    transform: scale(1.05);
+}
+
+.food-card .offer {
+    background: #fff3e8;
+    color: #e66f10;
+    border: 1px solid #fc8019;
+    padding: 10px;
+    margin: 12px 0;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.food-card div {
+    margin-top: 8px;
+}
